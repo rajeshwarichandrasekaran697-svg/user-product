@@ -8,7 +8,7 @@ import {
   updateOrderStatus,
 } from "../controllers/orderController.js";
 
-import authMiddleware from "./middleware/authMiddleware.js";
+import authMiddleware from "./middleware/authmiddleware.js";
 import adminMiddleware from "./middleware/adminMiddleware.js";
 
 const router = express.Router();
