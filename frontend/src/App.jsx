@@ -16,7 +16,7 @@ import {
 import { getCache, setCache, clearCache } from "./utils/cache";
 // import TestRedux from './components/TestRedux';
 
-const API = "http://localhost:3002/api";
+const API = "https://user-product-ypqz.onrender.com";
 
 function App() {
   const [page, setPage] = useState("login");
