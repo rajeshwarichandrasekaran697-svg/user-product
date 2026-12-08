@@ -88,7 +88,7 @@ import {
   logout,
 } from "../controllers/userController.js";
 
-import authMiddleware from "./middleware/authmiddleware.js";
+import authmiddleware from "./middleware/authmiddleware.js";
 
 const router = express.Router();
 
@@ -98,6 +98,6 @@ router.post("/login", login);
 router.post("/refresh", refreshAccessToken);
 router.post("/logout", logout);
 
-router.get("/profile", authMiddleware, getProfile);
+router.get("/profile", authmiddleware, getProfile);
 
 export default router;
