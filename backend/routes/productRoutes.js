@@ -34,11 +34,11 @@ const router = express.Router();
 
 router.get("/", getProducts);
 
-router.get("/my-products", authMiddleware, getMyProducts);
+router.get("/my-products", authmiddleware, getMyProducts);
 
 router.post(
   "/",
-  authMiddleware,
+  authmiddleware,
   adminMiddleware,
   upload.single("image"),
   addProduct,
