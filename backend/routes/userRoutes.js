@@ -78,21 +78,26 @@
 
 // module.exports = router;
 
+import express from "express";
 
-import express from 'express';
+import {
+  register,
+  login,
+  getProfile,
+  refreshAccessToken,
+  logout,
+} from "../controllers/userController.js";
 
-import { register, login, getProfile, refreshAccessToken,logout } from '../controllers/userController.js';
-
-import authMiddleware from './middleware/authMiddleware.js';
+import authMiddleware from "./middleware/authmiddleware.js";
 
 const router = express.Router();
 
-router.post('/register', register);
-router.post('/login', login);
+router.post("/register", register);
+router.post("/login", login);
 
-router.post('/refresh', refreshAccessToken);
-router.post('/logout', logout);
+router.post("/refresh", refreshAccessToken);
+router.post("/logout", logout);
 
-router.get('/profile', authMiddleware, getProfile);
+router.get("/profile", authMiddleware, getProfile);
 
 export default router;
