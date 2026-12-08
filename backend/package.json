@@ -4,6 +4,7 @@
   "description": "",
   "main": "./index.mjs",
   "scripts": {
+    "start": "node index.mjs",
     "start:dev": "nodemon index.mjs"
   },
   "keywords": [],
