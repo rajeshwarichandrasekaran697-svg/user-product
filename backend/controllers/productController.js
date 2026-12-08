@@ -130,6 +130,26 @@
 // module.exports = { addProduct, getProducts, getProductById, getProductsByUser, updateProduct, deleteProduct };
 
 import Product from "../models/Product.js";
+import cloudinary from "../config/cloudinary.js";
+
+const uploadToCloudinary = (buffer) => {
+  return new Promise((resolve, reject) => {
+    cloudinary.config({
+      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+      api_key: process.env.CLOUDINARY_API_KEY,
+      api_secret: process.env.CLOUDINARY_API_SECRET,
+    });
+
+    console.log("Upload API Key configured:", !!cloudinary.config().api_key);
+
+    cloudinary.uploader
+      .upload_stream({ folder: "user-product" }, (error, result) => {
+        if (error) return reject(error);
+        resolve(result.secure_url);
+      })
+      .end(buffer);
+  });
+};
 
 // ADMIN - Add product
 export const addProduct = async (req, res) => {
@@ -142,13 +162,14 @@ export const addProduct = async (req, res) => {
       });
     }
 
+    const imageUrl = req.file ? await uploadToCloudinary(req.file.buffer) : "";
     const product = await Product.create({
       name,
       description,
       price: Number(price),
       stock: Number(stock ?? 0),
       category: category || "General",
-      image: req.file ? `/uploads/${req.file.filename}` : "",
+      image: imageUrl,
       userId: req.user.id,
     });
 
@@ -157,6 +178,7 @@ export const addProduct = async (req, res) => {
       product,
     });
   } catch (error) {
+    console.error("ADD PRODUCT ERROR:", error);
     res.status(500).json({ message: error.message });
   }
 };
@@ -225,7 +247,7 @@ export const updateProduct = async (req, res) => {
     if (category !== undefined) updateData.category = category;
 
     if (req.file) {
-      updateData.image = `/uploads/${req.file.filename}`;
+      updateData.image = await uploadToCloudinary(req.file.buffer);
     }
 
     const product = await Product.findByIdAndUpdate(

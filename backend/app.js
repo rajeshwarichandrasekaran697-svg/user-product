@@ -15,13 +15,6 @@ const __dirname = path.dirname(__filename);
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// app.use(
-//   cors({
-//     origin: "http://localhost:5173",
-//     credentials: true,
-//   }),
-// );
-
 const allowedOrigins = [process.env.CLIENT_URL, "http://localhost:5173"].filter(
   Boolean,
 );
